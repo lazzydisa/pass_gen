@@ -6,10 +6,25 @@ use {
 
     std::env,
     rand::Rng,
+    std::process,
 };
 
 fn main() {
     let args: Vec<String> = env::args().collect();
+
+    if args.len() != 2 {
+        println!("
+Lazzydisa's password generator written on Rust
+
+Usage:
+    pass_gen <pass length>
+
+Example:
+    pass_gen 8  
+        ");
+
+        process::exit(1);
+    }
 
     let pass_length: i32 = args[1].trim().parse().expect("Input error!");
     let mut pass = String::new();
