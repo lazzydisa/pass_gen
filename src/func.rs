@@ -14,5 +14,5 @@ pub fn rand_symbol<'a>(arr: &[&'a str]) -> &'a str {
         }
     }
 
-    "a"
+    "a" // will never be returned
 }
